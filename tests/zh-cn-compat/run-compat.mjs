@@ -88,17 +88,14 @@ async function main() {
 // ---------- A. 官方英文流程（recipe）URL 直接打开 ----------
     console.log("\n[A] 官方英文流程（recipe）URL 直接打开");
     {
-        // 与 README 示例完全一致：使用官方英文操作名，input 不含需要转义的 base64 填充
-        const url = `${BASE_URL}#recipe=To_Base64('A-Za-z0-9%2B/%3D')From_Base64('A-Za-z0-9%2B/%3D',true,false)&input=Q3liZXJDaGVmX3poLWNu&oenc=65001`;
+        // 与 README 示例完全一致：使用官方英文操作名，input 的 base64 填充编码为 %3D
+        const url = `${BASE_URL}#recipe=To_Base64('A-Za-z0-9%2B/%3D')&input=QW55YVdhbnRzU3RhcnM%3D&oenc=65001`;
         const hash = url.slice(url.indexOf("#"));
-        await check("A1 官方英文 To_Base64 + From_Base64 URL（README demo）解析并执行", async () => {
+        await check("A1 官方英文 To_Base64 URL（README demo）解析并执行", async () => {
             const { recipeConfig, input } = parseUrlHash(hash);
-            assertConfigEqual(recipeConfig, [
-                { op: "To Base64", args: ["A-Za-z0-9+/="] },
-                { op: "From Base64", args: ["A-Za-z0-9+/=", true, false] },
-            ], "A1 解析");
+            assertConfigEqual(recipeConfig, [{ op: "To Base64", args: ["A-Za-z0-9+/="] }], "A1 解析");
             const out = await bake(input, recipeConfig);
-            if (out !== "CyberChef_zh-cn") throw new Error(`期望 "CyberChef_zh-cn"，实际 ${JSON.stringify(out)}`);
+            if (out !== "QW55YVdhbnRzU3RhcnM=") throw new Error(`期望 "QW55YVdhbnRzU3RhcnM="，实际 ${JSON.stringify(out)}`);
         });
     }
     {

@@ -14,7 +14,7 @@ CyberChef 中文版是社区维护的非官方简体中文版本，基于 [gchq/
 
 官方英文 `#recipe=` 流程链接可直接粘贴打开，中英文流程可互相转换，已有的 `.chef` 文件、分享链接和 Node.js 脚本无需改动。
 
-官方英文流程链接可直接粘贴打开：https://anyawantsstars.github.io/CyberChef_zh-cn/#recipe=To_Base64('A-Za-z0-9%2B/%3D')From_Base64('A-Za-z0-9%2B/%3D',true,false)&input=Q3liZXJDaGVmX3poLWNu&oenc=65001
+官方英文流程链接可直接粘贴打开：https://anyawantsstars.github.io/CyberChef_zh-cn/#recipe=To_Base64('A-Za-z0-9%2B/%3D')&input=QW55YVdhbnRzU3RhcnM%3D&oenc=65001
 
 ### 下载与使用
 
@@ -189,7 +189,7 @@ CyberChef zh-cn is an unofficial, community-maintained Simplified Chinese build 
 
 Official English `#recipe=` links open directly, Chinese and English recipes convert bidirectionally, and existing `.chef` files, shared links and Node.js scripts work unchanged.
 
-Official English recipe link (paste into the browser and it opens directly): https://anyawantsstars.github.io/CyberChef_zh-cn/#recipe=To_Base64('A-Za-z0-9%2B/%3D')From_Base64('A-Za-z0-9%2B/%3D',true,false)&input=Q3liZXJDaGVmX3poLWNu&oenc=65001
+Official English recipe link (paste into the browser and it opens directly): https://anyawantsstars.github.io/CyberChef_zh-cn/#recipe=To_Base64('A-Za-z0-9%2B/%3D')&input=QW55YVdhbnRzU3RhcnM%3D&oenc=65001
 
 Try the online version at GitHub Pages: https://anyawantsstars.github.io/CyberChef_zh-cn/
 
