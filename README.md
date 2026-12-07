@@ -35,9 +35,9 @@ npm run build
 
 ### 版本说明
 
-- 上游基线：官方 `11.6.0`
-- 本包汉化版本：`v1.1.1`
-- 构建文件：`CyberChef_v11.6.0_zh-cn_v1.1.1.zip`
+- 上游基线：官方 `11.7.0`
+- 本包汉化版本：`v1.1.2`
+- 构建文件：`CyberChef_v11.7.0_zh-cn_v1.1.2.zip`
 - zip 命名规则：`CyberChef_v<上游版本>_zh-cn_<汉化版本>.zip`
 
 汉化版版本号与官方版本号分开维护，相关窗口会分别显示两个版本。
@@ -197,9 +197,9 @@ If Pages is temporarily unavailable, download the offline package from [Releases
 
 ### Version Notes
 
-- Upstream baseline: official `11.6.0`
-- This package: `v1.1.1`
-- Build artifact: `CyberChef_v11.6.0_zh-cn_v1.1.1.zip`
+- Upstream baseline: official `11.7.0`
+- This package: `v1.1.2`
+- Build artifact: `CyberChef_v11.7.0_zh-cn_v1.1.2.zip`
 - zip naming rule: `CyberChef_v<upstream version>_zh-cn_<zh-cn version>.zip`
 
 ### New Since v1.1.0

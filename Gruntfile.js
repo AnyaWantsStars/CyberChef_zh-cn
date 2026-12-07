@@ -485,10 +485,6 @@ module.exports = function (grunt) {
                 command: `node ${nodeFlags} src/core/config/scripts/fixCryptoApiImports.mjs`,
                 stdout: false
             },
-            fixSnackbarMarkup: {
-                command: `node ${nodeFlags} src/core/config/scripts/fixSnackBarMarkup.mjs`,
-                stdout: false
-            },
         },
     });
 };

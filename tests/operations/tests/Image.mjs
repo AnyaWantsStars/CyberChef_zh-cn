@@ -244,7 +244,7 @@ TestRegister.addTests([
     {
         name: "View Bit Plane: malformed PNG",
         input: PNG_HEX.replace("49484452", "49424452"),
-        expectedOutput: "加载图像时出错。（Error: unrecognised content at end of stream）",
+        expectedOutput: "加载图像时出错。（Error: Could not find MIME for Buffer）",
         recipeConfig: [
             {
                 op: "From Hex",
