@@ -44,11 +44,11 @@ async function check(label, fn) {
 }
 
 /** 解析 #recipe=...&input=... 形式的 URL hash，返回 { recipeConfig, input }。
- *  URLSearchParams 会自动解码百分号编码（%2B -> +、%27 -> ' 等），无需二次 decode。 */
+ *  使用与 web 端一致的 Utils.parseURIParams（注意：input 的 base64 填充必须编码为 %3D）。 */
 function parseUrlHash(hashPart) {
-    const params = new URLSearchParams(hashPart.replace(/^#/, ""));
-    const recipeStr = params.get("recipe");
-    const inputB64 = params.get("input") || "";
+    const params = Utils.parseURIParams(hashPart);
+    const recipeStr = typeof params.recipe === "string" ? params.recipe : "";
+    const inputB64 = typeof params.input === "string" ? params.input : "";
     return {
         recipeConfig: Utils.parseRecipeConfig(recipeStr),
         input: Buffer.from(inputB64, "base64").toString("utf8"),
@@ -88,17 +88,21 @@ async function main() {
 // ---------- A. 官方英文流程（recipe）URL 直接打开 ----------
     console.log("\n[A] 官方英文流程（recipe）URL 直接打开");
     {
-        const url = `${BASE_URL}#recipe=From_Base64('A-Za-z0-9%2B/%3D',true)&input=${b64("SGVsbG8gV29ybGQh")}`; // input 参数 = b64(页面输入)；页面输入为 base64 文本
+        // 与 README 示例完全一致：使用官方英文操作名，input 不含需要转义的 base64 填充
+        const url = `${BASE_URL}#recipe=To_Base64('A-Za-z0-9%2B/%3D')From_Base64('A-Za-z0-9%2B/%3D',true,false)&input=Q3liZXJDaGVmX3poLWNu&oenc=65001`;
         const hash = url.slice(url.indexOf("#"));
-        await check("A1 From_Base64 URL（README demo）解析并执行", async () => {
+        await check("A1 官方英文 To_Base64 + From_Base64 URL（README demo）解析并执行", async () => {
             const { recipeConfig, input } = parseUrlHash(hash);
-            assertConfigEqual(recipeConfig, [{ op: "From Base64", args: ["A-Za-z0-9+/=", true] }], "A1 解析");
+            assertConfigEqual(recipeConfig, [
+                { op: "To Base64", args: ["A-Za-z0-9+/="] },
+                { op: "From Base64", args: ["A-Za-z0-9+/=", true, false] },
+            ], "A1 解析");
             const out = await bake(input, recipeConfig);
-            if (out !== "Hello World!") throw new Error(`期望 "Hello World!"，实际 ${JSON.stringify(out)}`);
+            if (out !== "CyberChef_zh-cn") throw new Error(`期望 "CyberChef_zh-cn"，实际 ${JSON.stringify(out)}`);
         });
     }
     {
-        const url = `${BASE_URL}#recipe=From_Base64('A-Za-z0-9%2B/%3D',true)&input=${b64("SGVsbG8gV29ybGQ=")}`;
+        const url = `${BASE_URL}#recipe=From_Base64('A-Za-z0-9%2B/%3D',true)&input=${encodeURIComponent(b64("SGVsbG8gV29ybGQ="))}`;
         const hash = url.slice(url.indexOf("#"));
         await check("A2 官方英文 From_Base64 URL", async () => {
             const { recipeConfig, input } = parseUrlHash(hash);
@@ -107,7 +111,7 @@ async function main() {
         });
     }
     {
-        const url = `${BASE_URL}#recipe=From_Base64('A-Za-z0-9%2B/%3D',true)To_Hex()&input=${b64("SGVsbG8gV29ybGQ=")}`;
+        const url = `${BASE_URL}#recipe=From_Base64('A-Za-z0-9%2B/%3D',true)To_Hex()&input=${encodeURIComponent(b64("SGVsbG8gV29ybGQ="))}`;
         const hash = url.slice(url.indexOf("#"));
         await check("A3 官方英文多操作链 URL (From_Base64 + To_Hex)", async () => {
             const { recipeConfig, input } = parseUrlHash(hash);
@@ -124,7 +128,7 @@ async function main() {
     console.log("\n[B] 中文流程（recipe）URL 直接打开");
     {
         const recipeStr = encodeURIComponent("解码 Base64()");
-        const url = `${BASE_URL}#recipe=${recipeStr}&input=${b64("SGVsbG8gV29ybGQ=")}`;
+        const url = `${BASE_URL}#recipe=${recipeStr}&input=${encodeURIComponent(b64("SGVsbG8gV29ybGQ="))}`;
         const hash = url.slice(url.indexOf("#"));
         await check("B1 中文流程（recipe）URL（无参数）", async () => {
             const { recipeConfig, input } = parseUrlHash(hash);
@@ -135,7 +139,7 @@ async function main() {
     }
     {
         const recipeStr = encodeURIComponent("解码 Base64('A-Za-z0-9+/=',true)");
-        const url = `${BASE_URL}#recipe=${recipeStr}&input=${b64("SGVsbG8gV29ybGQh")}`;
+        const url = `${BASE_URL}#recipe=${recipeStr}&input=${encodeURIComponent(b64("SGVsbG8gV29ybGQh"))}`;
         const hash = url.slice(url.indexOf("#"));
         await check("B2 中文流程（recipe）URL（带参数，值保持英文）", async () => {
             const { recipeConfig, input } = parseUrlHash(hash);
